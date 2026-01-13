@@ -24,7 +24,7 @@ def train(config):
 
     # Callbacks
     checkpoint_cb = tf.keras.callbacks.ModelCheckpoint(
-        filepath=os.path.join(config.model_dir, "best_model_cbam.h5"),
+        filepath=os.path.join(config.model_dir, "best_model_cbam_v1.h5"),
         save_best_only=True,
         monitor='val_loss',
         mode='min',
