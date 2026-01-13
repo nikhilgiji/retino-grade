@@ -53,3 +53,6 @@ def build_model_with_cbam(img_size, n_classes=5):
                   loss='categorical_crossentropy',
                   metrics=['accuracy'])
     return model
+
+
+    print("model is loaded")

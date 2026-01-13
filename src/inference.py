@@ -6,6 +6,7 @@ from tqdm import tqdm
 from sklearn.metrics import classification_report, confusion_matrix, cohen_kappa_score
 import matplotlib.pyplot as plt
 import seaborn as sns
+import numpy as np
 import tensorflow as tf
 
 from src.data_loader import DataLoader, DataLoaderConfig
@@ -71,3 +72,24 @@ def inference(config, model_path):
         plt.savefig(cm_path)
         logger.info(f"Saved confusion matrix to {cm_path}")
         plt.close()
+        
+        # Calculate sensitivity and specificity per class
+        TP = np.diag(cm)
+        FN = cm.sum(axis=1) - TP
+        FP = cm.sum(axis=0) - TP
+        TN = cm.sum() - (TP + FN + FP)
+        
+        sensitivity = TP / (TP + FN)
+        specificity = TN / (TN + FP)
+        
+        for i, class_name in enumerate(class_indices.keys()):
+            logger.info(f"Class {class_name} - Sensitivity (Recall): {sensitivity[i]:.4f}")
+            logger.info(f"Class {class_name} - Specificity: {specificity[i]:.4f}")
+        
+        print("\nSensitivity (Recall) per class:")
+        for i, class_name in enumerate(class_indices.keys()):
+            print(f"{class_name}: {sensitivity[i]:.4f}")
+        
+        print("\nSpecificity per class:")
+        for i, class_name in enumerate(class_indices.keys()):
+            print(f"{class_name}: {specificity[i]:.4f}")
